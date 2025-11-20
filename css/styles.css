@@ -1,0 +1,78 @@
+/* styles.css - custom styles for Arcadia Goods demo store */
+:root{
+  --brand: #0d6efd;
+}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background-color: #fff;
+  color:#212529;
+}
+.hero-img img{height:360px;object-fit:cover}
+.hero-img img{height:360px;object-fit:cover}
+.hero-img{overflow:hidden;border-radius:.75rem}
+.product-card .product-img{transition:transform .35s ease; height:240px; object-fit:cover}
+.product-card .product-img:hover{transform:scale(1.06)}
+.product-card .badge{font-size:.75rem}
+/* small responsive tweaks */
+@media (max-width:767px){
+  .hero-img img{height:220px}
+  .product-card .product-img{height:180px}
+}
+
+/* Ensure Featured Collections images are uniform and card bodies align */
+#collections .card-img-top{
+  height:240px;
+  object-fit:cover;
+  display:block;
+}
+@media (max-width:767px){
+  #collections .card-img-top{height:160px}
+}
+
+/* accessible focus outlines */
+.btn:focus, a:focus, input:focus{outline:3px solid rgba(13,110,253,.12);outline-offset:2px}
+
+/* offcanvas cart item */
+.cart-item-image{width:56px;height:56px;object-fit:cover;border-radius:.25rem}
+
+/* utility for subtle shadows */
+.shadow-sm{box-shadow:0 1px 6px rgba(0,0,0,.06)!important}
+
+/* footer link colors */
+footer a{color:rgba(255,255,255,.9)}
+footer a:hover{color:#fff}
+
+/* Mobile / tablet responsive tweaks */
+/* Use conservative sizes so images and cards align on small screens */
+@media (max-width:991px){
+  .hero-img img{height:300px}
+  #collections .card-img-top{height:200px}
+  .product-card .product-img{height:200px}
+}
+
+@media (max-width:767px){
+  .hero-img img{height:220px}
+  #collections .card-img-top{height:160px}
+  .product-card .product-img{height:160px}
+  .product-card .card-body{padding:0.9rem}
+  .navbar-brand .fw-bold{font-size:1rem}
+  .navbar .nav-link{padding:.35rem .5rem}
+  .product-card .badge{font-size:.65rem;padding:.25rem .4rem}
+  .container{padding-left:0.9rem;padding-right:0.9rem}
+  footer .small{font-size:.85rem}
+  /* Make cart offcanvas full width on very small devices for easier access */
+  .offcanvas.offcanvas-end{width:100%}
+}
+
+@media (max-width:575px){
+  .hero-img img{height:160px}
+  #collections .card-img-top{height:140px}
+  .product-card .product-img{height:140px}
+  .product-card .card-body{padding:0.7rem}
+  .navbar-brand img{width:30px;height:30px}
+}
+
+/* Ensure product cards use flexible layout so card bodies align vertically */
+.product-card{display:flex;flex-direction:column}
+.product-card .card-body{flex:1;display:flex;flex-direction:column}
+.product-card .mt-auto{margin-top:auto}

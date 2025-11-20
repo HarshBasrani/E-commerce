@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minimal Ceramic Mug — Arcadia Goods</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/logo.svg" alt="Arcadia Goods" width="36" height="36" class="me-2">
+                <span class="fw-bold">Arcadia Goods</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-3 me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                </ul>
+
+                <form class="d-flex me-3" role="search" onsubmit="return false;">
+                    <input class="form-control me-2" type="search" placeholder="Search products" aria-label="Search"
+                        id="siteSearch">
+                    <button class="btn btn-outline-secondary" type="button" onclick="performSearch()">Search</button>
+                </form>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link position-relative" aria-label="Account">
+                        <svg width="22" height="22" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16"
+                            aria-hidden="true">
+                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                            <path d="M14 14s-1-4-6-4-6 4-6 4 1 0 6 0 6 0 6 0z" />
+                        </svg>
+                    </button>
+
+                    <button class="btn btn-outline-primary position-relative" data-bs-toggle="offcanvas"
+                        data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas" aria-label="Open cart">
+                        <svg width="20" height="20" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16"
+                            aria-hidden="true">
+                            <path
+                                d="M0 1.5A.5.5 0 0 1 .5 1h1a.5.5 0 0 1 .485.379L2.89 5H14.5a.5.5 0 0 1 .49.598l-1.5 6A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.49-.402L1.61 1.607 1.57 1.5H.5z" />
+                        </svg>
+                        <span id="cartCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Offcanvas Cart (shared) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title" id="cartOffcanvasLabel">Your Cart</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartPreviewItems" class="list-group list-group-flush mb-3"></div>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Subtotal</strong>
+                    <span id="cartOffcanvasSubtotal">$0.00</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="cart.html" class="btn btn-outline-secondary">View Cart</a>
+                    <a href="checkout.html" class="btn btn-primary">Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="p-3">
+                        <img id="mainProductImage"
+                            src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1000&q=80"
+                            alt="Minimal Ceramic Mug" class="img-fluid rounded"
+                            style="object-fit:cover; width:100%; height:420px;">
+                    </div>
+                    <div class="d-flex gap-2 p-3 border-top">
+                        <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=200&q=80"
+                            alt="thumb" class="img-thumbnail" width="72"
+                            onclick="document.getElementById('mainProductImage').src='https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1000&q=80'">
+                        <img src="https://images.unsplash.com/photo-1549187774-b4e9b0445b5b?auto=format&fit=crop&w=200&q=80"
+                            alt="thumb" class="img-thumbnail" width="72"
+                            onclick="document.getElementById('mainProductImage').src='https://images.unsplash.com/photo-1549187774-b4e9b0445b5b?auto=format&fit=crop&w=1000&q=80'">
+                        <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?auto=format&fit=crop&w=200&q=80"
+                            alt="thumb" class="img-thumbnail" width="72"
+                            onclick="document.getElementById('mainProductImage').src='https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h1 class="h3">Minimal Ceramic Mug</h1>
+                <div class="mb-2">
+                    <span class="text-primary fw-bold">$24.00</span>
+                    <small class="text-muted text-decoration-line-through">$32</small>
+                </div>
+                <div class="mb-3 small text-warning">★★★★★ <span class="text-muted">(82 reviews)</span></div>
+                <p class="text-muted">A beautifully balanced 12oz ceramic mug with a matte finish. Microwave and
+                    dishwasher safe.</p>
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="input-group input-group-sm" style="width:110px;">
+                        <button class="btn btn-outline-secondary" type="button"
+                            onclick="changeProductQty(-1)">-</button>
+                        <input id="productQty" type="number" class="form-control text-center" value="1" min="1">
+                        <button class="btn btn-outline-secondary" type="button" onclick="changeProductQty(1)">+</button>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary"
+                            onclick="addToCart(sampleProductData(1), parseInt(document.getElementById('productQty').value) || 1)">Add
+                            to Cart</button>
+                        <button class="btn btn-outline-secondary" onclick="location.href='checkout.html'">Buy
+                            Now</button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <small class="text-muted">SKU: AG-MUG-001</small>
+                </div>
+
+                <div class="accordion" id="productDetails">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#desc" aria-expanded="false" aria-controls="desc">Description</button>
+                        </h2>
+                        <div id="desc" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                            data-bs-parent="#productDetails">
+                            <div class="accordion-body">This ceramic mug is thrown on the wheel and finished with a
+                                durable glaze. Each piece is slightly unique.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#details" aria-expanded="false" aria-controls="details">Details</button>
+                        </h2>
+                        <div id="details" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                            data-bs-parent="#productDetails">
+                            <div class="accordion-body">Dimensions: 3.5" diameter × 4" height. Weight: 300g. Material:
+                                Stoneware.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#shipping" aria-expanded="false" aria-controls="shipping">Shipping &
+                                Returns</button>
+                        </h2>
+                        <div id="shipping" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                            data-bs-parent="#productDetails">
+                            <div class="accordion-body">Ships within 1-3 business days. 30-day hassle-free returns.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <hr class="my-5">
+        <h3 class="h5 mb-3">Related products</h3>
+        <div class="row g-3">
+            <div class="col-sm-6 col-md-3">
+                <div class="card product-card h-100">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80"
+                        class="card-img-top product-img" alt="Brushed Steel Bottle">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">Brushed Steel Bottle</h6>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div class="text-primary fw-bold">$42.00</div>
+                            <button class="btn btn-sm btn-outline-primary"
+                                onclick="addToCart(sampleProductData(4))">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+                <div class="card product-card h-100">
+                    <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?auto=format&fit=crop&w=800&q=80"
+                        class="card-img-top product-img" alt="Leather Key Organizer">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">Leather Key Organizer</h6>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div class="text-primary fw-bold">$34.00</div>
+                            <button class="btn btn-sm btn-outline-primary"
+                                onclick="addToCart(sampleProductData(3))">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        function changeProductQty(delta) {
+            const el = document.getElementById('productQty');
+            let val = parseInt(el.value) || 1;
+            val = Math.max(1, val + delta);
+            el.value = val;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" rx="18" fill="#fff" stroke="#e9eef6"/>
+  <g transform="translate(80,80)">
+    <rect width="440" height="440" rx="12" fill="#f0f7ff"/>
+    <text x="220" y="220" font-size="18" fill="#94a3b8" text-anchor="middle">Wool Blanket</text>
+  </g>
+</svg>
